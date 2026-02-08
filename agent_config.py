@@ -1,0 +1,54 @@
+"""
+Configuration for the Research Outline Generation Agents
+Hardcoded values to avoid .env conflicts with RAID_application
+"""
+
+# Azure OpenAI Configuration (for Chat/LLM)
+USE_AZURE_OPENAI = True
+AZURE_OPENAI_API_KEY = "YOUR_AZURE_OPENAI_API_KEY_HERE"
+AZURE_OPENAI_ENDPOINT = "https://transient-demo.openai.azure.com/"
+AZURE_OPENAI_API_VERSION = "2024-12-01-preview"
+AZURE_DEPLOYMENT_NAME = "gpt-5-mini"
+LLM_MODEL = "gpt-5-mini"
+
+# Azure OpenAI Configuration (for Embeddings - separate endpoint)
+AZURE_EMBEDDING_API_KEY = "YOUR_AZURE_EMBEDDING_API_KEY_HERE"
+AZURE_EMBEDDING_ENDPOINT = "https://model-deployments-hurricanecap.openai.azure.com"
+AZURE_EMBEDDING_API_VERSION = "2023-05-15"
+AZURE_EMBEDDING_DEPLOYMENT = "text-embedding-3-large"
+EMBEDDING_MODEL = "text-embedding-3-large"
+
+# Standard OpenAI Configuration (not used when USE_AZURE_OPENAI=True)
+OPENAI_API_KEY = None
+
+# Agent Configuration
+MAX_PAPERS_PER_SOURCE = 50
+MAX_TOTAL_PAPERS = 200
+USE_QUOTED_SEARCH = True
+
+# Data Source Configuration
+SEMANTIC_SCHOLAR_API_KEY = None
+
+
+# Config object for compatibility
+class Config:
+    USE_AZURE_OPENAI = USE_AZURE_OPENAI
+    AZURE_OPENAI_API_KEY = AZURE_OPENAI_API_KEY
+    AZURE_OPENAI_ENDPOINT = AZURE_OPENAI_ENDPOINT
+    AZURE_OPENAI_API_VERSION = AZURE_OPENAI_API_VERSION
+    AZURE_DEPLOYMENT_NAME = AZURE_DEPLOYMENT_NAME
+    LLM_MODEL = LLM_MODEL
+    # Embedding config (separate endpoint)
+    AZURE_EMBEDDING_API_KEY = AZURE_EMBEDDING_API_KEY
+    AZURE_EMBEDDING_ENDPOINT = AZURE_EMBEDDING_ENDPOINT
+    AZURE_EMBEDDING_API_VERSION = AZURE_EMBEDDING_API_VERSION
+    AZURE_EMBEDDING_DEPLOYMENT = AZURE_EMBEDDING_DEPLOYMENT
+    EMBEDDING_MODEL = EMBEDDING_MODEL
+    OPENAI_API_KEY = OPENAI_API_KEY
+    MAX_PAPERS_PER_SOURCE = MAX_PAPERS_PER_SOURCE
+    MAX_TOTAL_PAPERS = MAX_TOTAL_PAPERS
+    USE_QUOTED_SEARCH = USE_QUOTED_SEARCH
+    SEMANTIC_SCHOLAR_API_KEY = SEMANTIC_SCHOLAR_API_KEY
+
+
+config = Config()
